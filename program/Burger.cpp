@@ -19,6 +19,15 @@ void Burger::Initialize()
 	if (m_modelHandle != -1)
 	{
 		MV1SetScale(m_modelHandle, VGet(0.1f, 0.1f, 0.1f));
+
+		//全メッシュのバックカリングを無効化して描画異常を防ぐ
+		int meshNum = MV1GetMeshNum(m_modelHandle);
+		for (int i = 0; i < meshNum; ++i)
+		{
+			MV1SetMeshBackCulling(m_modelHandle, i, FALSE);
+		}
+
+
 	}
 	//ボクセルと状態の初期化
 	Reset();
