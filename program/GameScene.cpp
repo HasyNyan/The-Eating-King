@@ -20,7 +20,7 @@ void GameScene::Initialize()
 	//ハンバーガー生成
 	m_burger = std::make_unique<Burger>();
 	m_burger -> Initialize();
-	m_burger->SetTablePosition(m_table->GetPlayerGrabPos());
+	m_burger->SetTablePosition(m_table->GetGrabPos(0));
 	m_burger->Reset(); //テーブル座標を反映して配膳開始
 
 	//ライバルAIを2体生成
@@ -29,13 +29,13 @@ void GameScene::Initialize()
 	//CPU1
 	auto cpu1 = std::make_unique<BurgerCompetitor>();
 	cpu1->Initialize();//基底クラスの初期化
-	cpu1->Setup("CPU-1(John)", VGet(-12.0f, 3.0f, 2.0f), 0.35f);
+	cpu1->Setup("CPU-1(John)", m_table->GetGrabPos(1), 0.35f);
 	m_competitors.push_back(std::move(cpu1));
 
 	//CPU2
 	auto cpu2 = std::make_unique<BurgerCompetitor>();
 	cpu2->Initialize();//基底クラスの初期化
-	cpu2->Setup("CPU-2(Mike)", VGet(12.0f, 3.0f, 2.0f), 0.50f);
+	cpu2->Setup("CPU-2(Mike)",m_table->GetGrabPos(2), 0.50f);
 	m_competitors.push_back(std::move(cpu2));
 
 	//CPUの完食数追跡用配列を初期化

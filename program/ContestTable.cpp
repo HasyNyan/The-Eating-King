@@ -84,7 +84,7 @@ void ContestTable::DrawBurgerStack(int laneIndex)const
 		int row = rem / cols;	//‰œs‚«—ñ
 		int col = rem % cols;	//‰¡—ñ
 
-		float offsetX = (col - 1) * spacingX + (laneIndex == 0 ? 5.5f : 0.0f);
+		float offsetX = (col - 1) * spacingX;
 		float offsetZ = row * spacingZ;
 		float offsetY = layer * spacingY;
 

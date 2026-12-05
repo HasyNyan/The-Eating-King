@@ -39,7 +39,13 @@ public:
 	//レーン番号
 	void ConsumeStock(int laneIndex);
 
-	//プレイヤーが次に掴むバーガーのテーブル上出現座標を取得
-	VECTOR GetPlayerGrabPos() const { return m_laneBasePos[0]; }
+
+	//山積みストックの手前座標
+	VECTOR GetGrabPos(int laneIndex) const
+	{
+		if (laneIndex < 0 || laneIndex >= 3) return VGet(0.0f, 0.0f, 0.0f);
+		// 山積みストックより手前に配置する
+		return VAdd(m_laneBasePos[laneIndex], VGet(0.0f, 0.0f, -10.0f));
+	}
 
 };
