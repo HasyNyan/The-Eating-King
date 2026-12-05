@@ -3,6 +3,7 @@
 #include "Camera.h"
 #include"Burger.h"
 #include"BurgerCompetitor.h"
+#include"ContestTable.h"
 #include"GameTimer.h"
 class GameScene : public BaseScene {
 private:
@@ -22,6 +23,9 @@ private:
     //ライバルAIの配列
     std::vector<std::unique_ptr<BurgerCompetitor>> m_competitors;
     std::unique_ptr<GameTimer>m_gameTimer;//タイマーオブジェクトの保持
+    //テーブルオブジェクトの保持
+    std::unique_ptr<ContestTable>m_table;
+    std::vector<int> m_prevCpuEatenCounts;
 
     //Update用ヘルパー関数
     float CalculateDeltaTime();

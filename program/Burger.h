@@ -55,8 +55,8 @@ private:
 	float m_deltaTime = 0.0f;
 	float m_currentScale = BASE_MODEL_SCALE;
 
-	VECTOR m_tablePos = VGet(0.0f, -6.0f, -12.0f);//テーブル上の待機位置
-	VECTOR m_mouthPos = VGet(0.0f,  12.0f,   -20.0f);//カメラ前の食事位置
+	VECTOR m_tablePos = VGet(0.0f, 0.0f, -7.0f);//テーブル上の待機位置
+	VECTOR m_mouthPos = VGet(0.0f, 6.0f, -8.0f);//カメラ前の食事位置
 
 	//各ボクセルの種類に応じた描画色を取得するヘルパー関数
 	unsigned int GetVoxelColor(VoxelType type)const;
@@ -82,6 +82,7 @@ public:
 	void SetDeltaTime(float dt) { m_deltaTime = dt; }
 	int GetInitialVoxelCount()const { return m_initialVoxelCount; }
 	int GetRemainingVoxelCount()const { return m_remainingVoxelCount; }
+	void SetTablePosition(VECTOR pos) { m_tablePos = pos; }
 	BurgerState GetState() const { return m_state; }
 
 	//テーブル上のバーガーを掴んでカメラ前へ持ち上げる

@@ -11,11 +11,17 @@ void GameScene::Initialize()
 
 	//カメラの生成と初期化
 	m_camera = std::make_unique<Camera>();
-	m_camera->Initialize(VGet(0.0f, 18.0f, -30.0f), VGet(0.0f, 0.0f, 0.0f));
+	m_camera->Initialize(VGet(0.0f, 11.0f, -18.0f), VGet(0.0f, 2.0f, 5.0f));
+
+	//テーブルを生成
+	m_table = std::make_unique <ContestTable>();
+	m_table->Initialize();
 
 	//ハンバーガー生成
 	m_burger = std::make_unique<Burger>();
 	m_burger -> Initialize();
+	m_burger->SetTablePosition(m_table->GetGrabPos(0));
+	m_burger->Reset(); //テーブル座標を反映して配膳開始
 
 	//ライバルAIを2体生成
 	m_competitors.clear();
@@ -23,15 +29,17 @@ void GameScene::Initialize()
 	//CPU1
 	auto cpu1 = std::make_unique<BurgerCompetitor>();
 	cpu1->Initialize();//基底クラスの初期化
-	cpu1->Setup("CPU-1(John)", VGet(-12.0f, 0.0f, 0.0f), 0.35f);
+	cpu1->Setup("CPU-1(John)", m_table->GetGrabPos(1), 0.35f);
 	m_competitors.push_back(std::move(cpu1));
 
 	//CPU2
 	auto cpu2 = std::make_unique<BurgerCompetitor>();
 	cpu2->Initialize();//基底クラスの初期化
-	cpu2->Setup("CPU-2(Mike)", VGet(12.0f, 0.0f, 0.0f), 0.50f);
+	cpu2->Setup("CPU-2(Mike)",m_table->GetGrabPos(2), 0.50f);
 	m_competitors.push_back(std::move(cpu2));
 
+	//CPUの完食数追跡用配列を初期化
+	m_prevCpuEatenCounts.assign(m_competitors.size(), 0);
 
 	//60秒タイマーを開始
 	m_gameTimer = std::make_unique<GameTimer>();
@@ -88,12 +96,21 @@ bool GameScene::UpdateTimer(float deltaTime)
 
 void GameScene::UpdateCompetitors(float deltaTime)
 {
-	for (auto& competitor : m_competitors)
+	for (size_t i = 0; i < m_competitors.size(); ++i)
 	{
+		auto& competitor = m_competitors[i];
 		if (competitor)
 		{
 			competitor->SetDeltaTime(deltaTime);
 			competitor->Update();
+
+			//前フレームより完食数が増えていたら、対象CPUのストックを1個減らす
+			int currentEaten = competitor->GetEatenCount();
+			if (currentEaten > m_prevCpuEatenCounts[i])
+			{
+				if (m_table)m_table->ConsumeStock(static_cast<int>(i) + 1);
+				m_prevCpuEatenCounts[i] = currentEaten;
+			}
 		}
 	}
 }
@@ -108,6 +125,7 @@ void GameScene::HandleInput()
 		if (PushHitKey(KEY_INPUT_SPACE))
 		{
 			m_burger->Grab();
+			if (m_table)m_table->ConsumeStock(0);//プレイヤーのストック山から1個減らす
 		}
 	}
 	//食事中の時はZキーで噛む
@@ -157,10 +175,9 @@ void GameScene::TryBiteBurgerByRay()
 void GameScene::Draw()
 {
 	//カメラの設定を適用
-	if (m_camera)
-	{
-		m_camera->SetToDxLib();
-	}
+	if (m_camera)m_camera->SetToDxLib();
+	//テーブルモデルの描画
+	if (m_table) m_table->Draw();
 	//バーガーモデルの描画
 	if (m_burger)m_burger->Draw();
 	//ライバルAIの更新
