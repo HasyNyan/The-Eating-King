@@ -8,6 +8,7 @@
 #include <math.h>
 #include <vector>
 #include <string>
+#include<algorithm>
 
 // Windows & Direct3D & DxLi
 #include <windows.h>

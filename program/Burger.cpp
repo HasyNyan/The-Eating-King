@@ -19,6 +19,15 @@ void Burger::Initialize()
 	if (m_modelHandle != -1)
 	{
 		MV1SetScale(m_modelHandle, VGet(0.1f, 0.1f, 0.1f));
+
+		//全メッシュのバックカリングを無効化して描画異常を防ぐ
+		int meshNum = MV1GetMeshNum(m_modelHandle);
+		for (int i = 0; i < meshNum; ++i)
+		{
+			MV1SetMeshBackCulling(m_modelHandle, i, FALSE);
+		}
+
+
 	}
 	//ボクセルと状態の初期化
 	Reset();
@@ -49,27 +58,87 @@ void Burger::Reset()
 			}
 		}
 	}
+
+	//中心座標と最大半径の基準
+	const float centerX = (BURGER_SIZE_X - 1) / 2.0f;
+	const float centerZ = (BURGER_SIZE_Z - 1) / 2.0f;
+	const float baseRadius = (BURGER_SIZE_X / 2.0f) - 1.0f; //端に少し余裕を持たせる
+
+
 	//内部のボクセルデータ敷き詰め
 	for (int x = 0; x < BURGER_SIZE_X; ++x)
 	{
 		for (int z = 0; z < BURGER_SIZE_Z; ++z)
 		{
-			float dx = x - (BURGER_SIZE_X - 1) / 2.0f;
-			float dz = z - (BURGER_SIZE_Z - 1) / 2.0f;
+			float dx = x - centerX;
+			float dz = z - centerZ;
 			float dist = std::sqrt(dx * dx + dz * dz);
-			if (dist > (BURGER_SIZE_X / 2.0f))continue;
+			float angle = std::atan2(dz, dx);//レタスの波打ち角度
+			//if (dist > (BURGER_SIZE_X / 2.0f))continue;
 
 			for (int y = 0; y < BURGER_SIZE_Y; ++y)
 			{
-				if (y <= 3)			m_grid[x][y][z] = VoxelType::Bun;		//下バンズ
-				else if (y <= 8)	m_grid[x][y][z] = VoxelType::Patty;		//パティ
-				else if (y == 10)	m_grid[x][y][z] = VoxelType::Cheese;	//チーズ
-				else if (y == 12)	m_grid[x][y][z] = VoxelType::Lettuce;	//レタス
-				else 				m_grid[x][y][z] = VoxelType::Bun;		//上バンズ
+				VoxelType type = VoxelType::None;
+				//下バンズ
+				if (y <= 3)
+				{
+					float layerRadius = baseRadius * 0.92f;
+					if (y == 0) layerRadius -= 1.0f;//一番下の角を落とす
+					if (dist <= layerRadius)
+					{
+						type = VoxelType::Bun;
+					}
+				}
+				//パティ
+				else if (y <= 7)
+				{
+					float layerRadius = baseRadius * 0.88f;
+					if (y == 4 || y == 7)layerRadius -= 0.5f;
+					if (dist <= layerRadius)
+					{
+						type = VoxelType::Patty;
+					}
+				}
+				//チーズ
+				else if (y == 9)
+				{
+					float layerRadius = baseRadius * 0.93f;
+					if (dist <= layerRadius)
+					{
+						type = VoxelType::Cheese;
+					}
+				}
+				//レタス
+				else if (y == 12)
+				{
+					float wave = std::sin(angle * 7.0f) * 0.8f;
+					float layerRadius = (baseRadius * 0.96f) + wave;
+					if (dist <= layerRadius)
+					{
+						type = VoxelType::Lettuce;	//レタス
+					}
+				}
+				//上バンズ
+				else
+				{
+					//ドームの高さ進行度
+					float domeHeight = static_cast<float>(BURGER_SIZE_Y - 12);
+					float normalizedY = static_cast<float>(y - 12) / domeHeight;
 
-				//生成したボクセルの総数を記録
-				m_initialVoxelCount++;
-
+					//円の方程式
+					float domeFactor = std::sqrt((std::max)(0.0f, 1.0f - normalizedY * normalizedY));
+					float layerRadius = baseRadius * 0.95f * domeFactor;
+					if (dist <= layerRadius)
+					{
+						type = VoxelType::Bun;		//上バンズ
+					}
+				}
+				if (type != VoxelType::None)
+				{
+					m_grid[x][y][z] = type;
+					//生成したボクセルの総数を記録
+					m_initialVoxelCount++;
+				}
 			}
 		}
 	}
