@@ -3,16 +3,18 @@
 class ContestTable :public BaseObject
 {
 private:
-	//テーブルとストックのレイアウト定数
+	//ストックのレイアウト定数
 	static constexpr int INITIAL_STOCK_COUNT = 12;	//1レーンあたりの初期バーガー山積み数
 	static constexpr float BURGER_SCALE = 0.1f;
-	static constexpr float TABLE_SCALE = 0.3f;
 
-	int m_tableModelHandle = -1;	//テーブル用モデルハンドル
+	//テーブルのサイズ定数
+	static constexpr float TABLE_HALF_WIDTH = 42.0f;
+	static constexpr float TABLE_FRONT_Z	= -10.0f;
+	static constexpr float TABLE_BACK_Z		= 16.0f;
+	static constexpr float TABLE_THICKNESS	= 1.6f;
+	static constexpr float FLOOR_Y			= -20.0f;
+
 	int m_burgerModelHandle = -1;	//山積みストック描画用の共用バーガーモデル
-
-	VECTOR m_tablePos = VGet(0.0f, -20.0f, 0.0f);
-	VECTOR m_rotation = VGet(0.0f, DX_PI_F /2.0f,0.0f);
 
 	//各レーンの残りストック数
 	int m_stockCounts[3] = { INITIAL_STOCK_COUNT,INITIAL_STOCK_COUNT,INITIAL_STOCK_COUNT };
@@ -24,6 +26,9 @@ private:
 		VGet(-25.0f, 0.0f, 7.0f),	//CPU1
 		VGet( 25.0f, 0.0f, 7.0f)	//CPU2
 	};
+
+	void DrawProceduralTable()const;		//テーブル本体
+	void DrawTrays()const;				//各レーンの配膳トレイ
 
 	//指定レーンの山積みバーガーを描画する関数
 	void DrawBurgerStack(int laneIndex) const;
