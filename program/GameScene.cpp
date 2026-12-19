@@ -9,9 +9,24 @@ void GameScene::Initialize()
 	//現在のシステム時間を取得
 	m_prevTime = GetNowHiPerformanceCount();
 
+	// 3D描画の奥行き判定（Zバッファ）を有効化
+	SetUseZBuffer3D(TRUE);
+	SetWriteZBuffer3D(TRUE);
+
+	// 3Dモデルが影で真っ黒にならないよう環境光を底上げする
+	SetGlobalAmbientLight(GetColorF(0.6f, 0.6f, 0.6f, 1.0f));
+
+	// 背景クリア色をクリーム系に設定
+	SetBackgroundColor(220, 205, 180);
+
+
 	//カメラの生成と初期化
 	m_camera = std::make_unique<Camera>();
 	m_camera->Initialize(VGet(0.0f, 11.0f, -18.0f), VGet(0.0f, 2.0f, 5.0f));
+
+	//店内のステージの生成
+	m_stage = std::make_unique<DinerStage>();
+	m_stage->Initialize();
 
 	//テーブルを生成
 	m_table = std::make_unique <ContestTable>();
@@ -176,6 +191,8 @@ void GameScene::Draw()
 {
 	//カメラの設定を適用
 	if (m_camera)m_camera->SetToDxLib();
+	//店内背景描画
+	if (m_stage)m_stage->Draw();
 	//テーブルモデルの描画
 	if (m_table) m_table->Draw();
 	//バーガーモデルの描画

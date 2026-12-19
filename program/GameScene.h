@@ -5,6 +5,7 @@
 #include"BurgerCompetitor.h"
 #include"ContestTable.h"
 #include"GameTimer.h"
+#include"DinerStage.h"
 class GameScene : public BaseScene {
 private:
     //スコア配分定数
@@ -26,6 +27,8 @@ private:
     //テーブルオブジェクトの保持
     std::unique_ptr<ContestTable>m_table;
     std::vector<int> m_prevCpuEatenCounts;
+    //ステージオブジェクトの保持
+    std::unique_ptr<DinerStage>m_stage;
 
     //Update用ヘルパー関数
     float CalculateDeltaTime();
