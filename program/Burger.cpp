@@ -237,8 +237,10 @@ void Burger::UpdateRotationInput()
 void Burger::Draw()
 {
 	if (!m_isActive)return;
-	//噛まれる前:きれいな3Dモデルを描画
-	if (!m_isBitten && m_modelHandle != -1)
+	//テーブルに置かれている間3Dモデルを描画
+	const bool isOnTable = (m_state == BurgerState::Spawning || m_state == BurgerState::OnTable);
+	
+	if (isOnTable && m_modelHandle != -1)
 	{
 		// 座標設定
 		MV1SetPosition(m_modelHandle, m_position);
