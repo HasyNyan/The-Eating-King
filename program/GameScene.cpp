@@ -74,7 +74,11 @@ void GameScene::Update()
 	//タイマー更新
 	if (UpdateTimer(deltaTime))return;
 
-	if (m_camera)m_camera->Update();
+	if (m_camera) 
+	{
+		m_camera->SetDeltaTime(deltaTime);
+		m_camera->Update();
+	}
 	if (m_burger)
 	{
 		m_burger->SetDeltaTime(deltaTime);
@@ -171,6 +175,9 @@ void GameScene::TryBiteBurgerByRay()
 	int erasedCount = m_burger->BiteByRay(camPos, rayDir, PLAYER_BITE_RADIUS);
 	if (erasedCount > 0)
 	{
+		//噛んだ瞬間にカメラを軽く揺らす
+		m_camera->Shake(0.6f, 0.15f);
+
 		//削れたボクセル数に応じたスコア加算
 		int totalVoxels = m_burger->GetInitialVoxelCount();
 		if (totalVoxels > 0)
@@ -183,6 +190,7 @@ void GameScene::TryBiteBurgerByRay()
 		{
 			m_playerEatenCount++;
 			m_score += COMPLETE_BONUS;
+			m_camera->Shake(1.2f, 0.25f);
 			m_burger->Reset();
 		}
 	}
