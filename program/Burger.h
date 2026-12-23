@@ -21,6 +21,8 @@ constexpr int BURGER_SIZE_X = 24;
 constexpr int BURGER_SIZE_Y = 20;
 constexpr int BURGER_SIZE_Z = 24;
 
+class ParticleSystem;//前方宣言
+
 class Burger :public BaseObject
 {
 private:
@@ -57,6 +59,8 @@ private:
 
 	VECTOR m_tablePos = VGet(0.0f, 0.0f, -7.0f);//テーブル上の待機位置
 	VECTOR m_mouthPos = VGet(0.0f, 6.0f, -8.0f);//カメラ前の食事位置
+
+	ParticleSystem* m_particleSystem = nullptr;
 
 	//各ボクセルの種類に応じた描画色を取得するヘルパー関数
 	unsigned int GetVoxelColor(VoxelType type)const;
@@ -99,4 +103,6 @@ public:
 
 	//レイ(光線)を飛ばしてヒットした場所を噛む
 	int BiteByRay(VECTOR rayOrigin, VECTOR rayDir, int radius);
+
+	void SetParticleSystem(ParticleSystem* ps) { m_particleSystem = ps; }
 };

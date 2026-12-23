@@ -1,5 +1,5 @@
 #include "Burger.h"
-
+#include "ParticleSystem.h"
 Burger::~Burger()
 {
 	//“Ç‚İ‚ñ‚¾3Dƒ‚ƒfƒ‹‚Ìƒƒ‚ƒŠ‰ğ•ú

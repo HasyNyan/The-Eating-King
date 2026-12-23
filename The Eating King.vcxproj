@@ -154,6 +154,7 @@
     <ClInclude Include="program\GameScene.h" />
     <ClInclude Include="program\GameTimer.h" />
     <ClInclude Include="program\Main.h" />
+    <ClInclude Include="program\ParticleSystem.h" />
     <ClInclude Include="program\pch.h" />
     <ClInclude Include="program\ResultScene.h" />
     <ClInclude Include="program\SceneManager.h" />
@@ -171,6 +172,7 @@
     <ClCompile Include="program\GameScene.cpp" />
     <ClCompile Include="program\GameTimer.cpp" />
     <ClCompile Include="program\Main.cpp" />
+    <ClCompile Include="program\ParticleSystem.cpp" />
     <ClCompile Include="program\pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
     </ClCompile>
