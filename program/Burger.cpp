@@ -100,19 +100,20 @@ void Burger::Reset()
 					}
 				}
 				//チーズ
-				else if (y == 9)
+				else if (y <= 9)
 				{
-					float layerRadius = baseRadius * 0.93f;
+					float layerRadius = baseRadius * 0.95f;
 					if (dist <= layerRadius)
 					{
 						type = VoxelType::Cheese;
 					}
 				}
 				//レタス
-				else if (y == 12)
+				else if (y <= 11)
 				{
-					float wave = std::sin(angle * 7.0f) * 0.8f;
-					float layerRadius = (baseRadius * 0.96f) + wave;
+					float phase = (y == 10) ? 0.0f : 0.4f;
+					float wave = std::sin(angle * 7.0f + phase) * 0.9f;
+					float layerRadius = (baseRadius * 0.98f) + wave;
 					if (dist <= layerRadius)
 					{
 						type = VoxelType::Lettuce;	//レタス
